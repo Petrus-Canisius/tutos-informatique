@@ -11,6 +11,16 @@ description: Procédures Windows 11, maintenance, configuration et outils en lig
 
 <div class="dl-index-card">
   <div>
+    <span class="dl-index-eyebrow">WINDOWS 11 · POWERSHELL · NTP</span>
+    <h2><a href="corriger-heure-windows/">Corriger l’heure de Windows 11 après un redémarrage</a></h2>
+    <p>Réactiver le service Temps Windows, synchroniser l’heure et traiter le décalage en double démarrage Ubuntu.</p>
+    <div class="dl-index-tags"><span>PowerShell</span><span>NTP</span><span>RTC</span><span>Dépannage</span></div>
+    <a class="dl-index-link" href="corriger-heure-windows/">Consulter la procédure →</a>
+  </div>
+</div>
+
+<div class="dl-index-card">
+  <div>
     <span class="dl-index-eyebrow">WINDOWS · NTFS · UBUNTU</span>
     <h2><a href="reparer-ntfs-apres-coupure/">Réparer un volume NTFS refusé par Ubuntu</a></h2>
     <p>Analyser un volume avec CHKDSK sous Windows, appliquer /spotfix si cette réparation est recommandée, puis réessayer sous Ubuntu.</p>
