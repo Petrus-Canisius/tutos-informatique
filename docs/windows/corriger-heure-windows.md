@@ -70,6 +70,30 @@ w32tm /resync /force
 
 Uniquement si le décalage apparaît lors du passage entre les deux systèmes, harmoniser la convention RTC sur UTC. Windows utilise normalement l’heure locale, Ubuntu l’UTC.
 
+### Pourquoi deux systèmes indépendants peuvent-ils se désynchroniser ?
+
+Windows et Ubuntu possèdent chacun leur propre horloge logicielle et leurs propres paramètres. Ils utilisent cependant une même horloge matérielle, appelée **RTC (Real-Time Clock)**, située sur la carte mère et alimentée lorsque le PC est éteint par une pile.
+
+La RTC conserve une date et une heure, sans indiquer à elle seule le fuseau horaire auquel elles correspondent. Chaque système interprète donc cette valeur selon sa configuration :
+
+- **Windows**, par défaut, considère que la RTC contient l’heure locale.
+- **Ubuntu**, par défaut, considère que la RTC contient l’heure universelle coordonnée (UTC).
+
+Prenons un exemple en France métropolitaine, en hiver (UTC+1). Il est réellement 21 h. Ubuntu, après synchronisation, inscrit 20 h UTC dans la RTC. Au redémarrage sous Windows, celui-ci lit 20 h et l’interprète comme une heure locale. Il affiche alors une heure de retard, avant une éventuelle synchronisation réseau.
+
+| Élément | Avant correction | Après correction |
+| --- | --- | --- |
+| Horloge matérielle (RTC) | 20 h | 20 h |
+| Windows | 20 h (heure locale supposée) | 21 h (UTC+1) |
+| Ubuntu | 21 h (UTC+1) | 21 h (UTC+1) |
+
+En été, le décalage peut atteindre deux heures (UTC+2). Le passage d’un système à l’autre peut également produire un décalage dans le sens inverse si Windows a enregistré l’heure locale dans la RTC.
+
+La valeur de registre `RealTimeIsUniversal = 1` indique à Windows d’interpréter la RTC en UTC, comme Ubuntu. Les deux systèmes continuent de fonctionner indépendamment, mais adoptent une convention commune pour cette ressource matérielle.
+
+!!! note "RTC et synchronisation réseau : deux problèmes distincts"
+    Un conflit de convention RTC peut expliquer un décalage après un changement de système. Un service W32Time arrêté empêche quant à lui la synchronisation automatique par le réseau. Ces deux causes peuvent coexister, mais l’une ne prouve pas l’autre.
+
 Sous Windows, relever la valeur existante puis appliquer la modification :
 
 ```powershell
@@ -126,4 +150,4 @@ Si elle existait, restaurer sa valeur initiale. En double démarrage, rétablir 
 
 | Date | Modification |
 | --- | --- |
-| 21 décembre 2026 | Première version |
+| 21 décembre 2026 | Première version et ajout d’une explication du conflit RTC |
